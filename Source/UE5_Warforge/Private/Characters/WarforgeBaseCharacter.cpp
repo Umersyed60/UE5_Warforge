@@ -2,6 +2,8 @@
 
 
 #include "Characters/WarforgeBaseCharacter.h"
+#include "AbilitySystem/WarforgeAbilitySystemComponent.h"
+#include "AbilitySystem/WarforgeAttributeSet.h"
 
 // Sets default values
 AWarforgeBaseCharacter::AWarforgeBaseCharacter()
@@ -11,5 +13,22 @@ AWarforgeBaseCharacter::AWarforgeBaseCharacter()
 	PrimaryActorTick.bStartWithTickEnabled = false;
 
 	GetMesh()->bReceivesDecals = false;
+
+	WarforgeAbilitySystemComponent = CreateDefaultSubobject<UWarforgeAbilitySystemComponent>(TEXT("WarforgeAbilitySystemComponent"));
+	WarforgeAttributeSet = CreateDefaultSubobject<UWarforgeAttributeSet>(TEXT("WarforgeAttributeSet"));
+}
+
+UAbilitySystemComponent* AWarforgeBaseCharacter::GetAbilitySystemComponent() const
+{
+	return GetWarforgeAbilitySystemComponent();
+}
+
+void AWarforgeBaseCharacter::PossessedBy(AController* NewController)
+{
+	Super::PossessedBy(NewController);
+
+	if (WarforgeAbilitySystemComponent) {
+		WarforgeAbilitySystemComponent->InitAbilityActorInfo(this, this);
+	}
 }
 

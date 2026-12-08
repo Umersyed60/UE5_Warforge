@@ -10,6 +10,7 @@
 #include "DataAssets/Input/DataAsset_InputConfig.h"
 #include "Components/Input/WarforgeInputComponent.h"
 #include "WarforgeGameplayTags.h"
+#include "AbilitySystem/WarforgeAbilitySystemComponent.h"
 
 #include "WarforgeDebugHelper.h"
 
@@ -37,6 +38,20 @@ AWarforgeHeroCharater::AWarforgeHeroCharater()
 	GetCharacterMovement()->BrakingDecelerationWalking = 2000.f;
 }
 
+void AWarforgeHeroCharater::PossessedBy(AController* NewController)
+{
+	Super::PossessedBy(NewController);
+
+	if (WarforgeAbilitySystemComponent && WarforgeAttributeSet)
+	{
+		const FString ASCText = FString::Printf(TEXT("Owner Actor: %s, AvatarActor: %s"), 
+			*WarforgeAbilitySystemComponent->GetOwnerActor()->GetActorLabel(), 
+			*WarforgeAbilitySystemComponent->GetAvatarActor()->GetActorLabel());
+		Debug::Print(TEXT("Ability System Component valid. ") + ASCText, FColor::Green);
+		Debug::Print(TEXT("AttributeSet valid. ") + ASCText, FColor::Green);
+	}
+}
+
 void AWarforgeHeroCharater::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	checkf(InputConfigDataAsset, TEXT("Forgot to assign a valid data asset as input config"));
@@ -55,8 +70,6 @@ void AWarforgeHeroCharater::SetupPlayerInputComponent(UInputComponent* PlayerInp
 void AWarforgeHeroCharater::BeginPlay()
 {
 	Super::BeginPlay();
-
-	Debug::Print(TEXT("Working"));
 }
 
 void AWarforgeHeroCharater::Input_Move(const FInputActionValue& InputActionValue)
