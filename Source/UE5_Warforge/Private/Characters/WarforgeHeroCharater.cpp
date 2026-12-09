@@ -12,6 +12,7 @@
 #include "WarforgeGameplayTags.h"
 #include "AbilitySystem/WarforgeAbilitySystemComponent.h"
 #include "DataAssets/StartUpData/DataAsset_HeroStartUpData.h"
+#include "Components/Combat/HeroCombatComponent.h"
 
 #include "WarforgeDebugHelper.h"
 
@@ -37,6 +38,8 @@ AWarforgeHeroCharater::AWarforgeHeroCharater()
 	GetCharacterMovement()->RotationRate = FRotator(0.f, 500.f, 0.f);
 	GetCharacterMovement()->MaxWalkSpeed = 400.f;
 	GetCharacterMovement()->BrakingDecelerationWalking = 2000.f;
+
+	HeroCombatComponent = CreateDefaultSubobject<UHeroCombatComponent>(TEXT("HeroCombatComponent"));
 }
 
 void AWarforgeHeroCharater::PossessedBy(AController* NewController)
