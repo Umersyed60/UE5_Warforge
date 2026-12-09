@@ -29,6 +29,8 @@ void AWarforgeBaseCharacter::PossessedBy(AController* NewController)
 
 	if (WarforgeAbilitySystemComponent) {
 		WarforgeAbilitySystemComponent->InitAbilityActorInfo(this, this);
+
+		ensureMsgf(!CharacterStartUpData.IsNull(), TEXT("Forgot to assign start up data to %s"), *GetName());
 	}
 }
 

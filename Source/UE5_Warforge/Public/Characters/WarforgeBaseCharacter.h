@@ -9,6 +9,7 @@
 
 class UWarforgeAbilitySystemComponent;
 class UWarforgeAttributeSet;
+class UDataAsset_StartUpDataBase;
 
 UCLASS()
 class UE5_WARFORGE_API AWarforgeBaseCharacter : public ACharacter, public IAbilitySystemInterface
@@ -33,6 +34,9 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "AbilitySystem")
 	UWarforgeAttributeSet* WarforgeAttributeSet;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "CharacterData")
+	TSoftObjectPtr<UDataAsset_StartUpDataBase> CharacterStartUpData;
 
 public:
 	FORCEINLINE UWarforgeAbilitySystemComponent* GetWarforgeAbilitySystemComponent() const {return WarforgeAbilitySystemComponent;}

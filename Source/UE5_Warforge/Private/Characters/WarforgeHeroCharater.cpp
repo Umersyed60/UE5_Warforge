@@ -11,6 +11,7 @@
 #include "Components/Input/WarforgeInputComponent.h"
 #include "WarforgeGameplayTags.h"
 #include "AbilitySystem/WarforgeAbilitySystemComponent.h"
+#include "DataAssets/StartUpData/DataAsset_HeroStartUpData.h"
 
 #include "WarforgeDebugHelper.h"
 
@@ -42,14 +43,14 @@ void AWarforgeHeroCharater::PossessedBy(AController* NewController)
 {
 	Super::PossessedBy(NewController);
 
-	if (WarforgeAbilitySystemComponent && WarforgeAttributeSet)
+	if (!CharacterStartUpData.IsNull())
 	{
-		const FString ASCText = FString::Printf(TEXT("Owner Actor: %s, AvatarActor: %s"), 
-			*WarforgeAbilitySystemComponent->GetOwnerActor()->GetActorLabel(), 
-			*WarforgeAbilitySystemComponent->GetAvatarActor()->GetActorLabel());
-		Debug::Print(TEXT("Ability System Component valid. ") + ASCText, FColor::Green);
-		Debug::Print(TEXT("AttributeSet valid. ") + ASCText, FColor::Green);
+		if (UDataAsset_StartUpDataBase* LoadedData = CharacterStartUpData.LoadSynchronous())
+		{
+			LoadedData->GiveToAbilitySystemComponent(WarforgeAbilitySystemComponent);
+		}
 	}
+
 }
 
 void AWarforgeHeroCharater::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
