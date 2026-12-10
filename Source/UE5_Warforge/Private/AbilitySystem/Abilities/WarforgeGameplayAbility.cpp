@@ -34,3 +34,8 @@ UPawnCombatComponent* UWarforgeGameplayAbility::GetPawnCombatComponentFromActorI
 {
 	return GetAvatarActorFromActorInfo()->FindComponentByClass<UPawnCombatComponent>();
 }
+
+UWarforgeAbilitySystemComponent* UWarforgeGameplayAbility::GetWarforgeAbilitySystemComponentFromActorInfo() const
+{
+	return Cast<UWarforgeAbilitySystemComponent>(CurrentActorInfo->AbilitySystemComponent);
+}

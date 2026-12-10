@@ -7,6 +7,7 @@
 #include "WarforgeGameplayAbility.generated.h"
 
 class UPawnCombatComponent;
+class UWarforgeAbilitySystemComponent;
 
 UENUM(BlueprintType)
 enum class EWarforgeAbilityActivationPolicy : uint8
@@ -34,4 +35,7 @@ protected:
 
 	UFUNCTION(BlueprintPure, Category = "Warforge|Ability")
 	UPawnCombatComponent* GetPawnCombatComponentFromActorInfo() const;
+
+	UFUNCTION(BlueprintPure, Category = "Warforge|Ability")
+	UWarforgeAbilitySystemComponent* GetWarforgeAbilitySystemComponentFromActorInfo() const;
 };
