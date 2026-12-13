@@ -69,6 +69,8 @@ void AWarforgeHeroCharater::SetupPlayerInputComponent(UInputComponent* PlayerInp
 	UWarforgeInputComponent* WarforgeInputComponent = CastChecked<UWarforgeInputComponent>(PlayerInputComponent);
 	WarforgeInputComponent->BindNativeInputAction(InputConfigDataAsset, WarforgeGameplayTags::InputTag_Move, ETriggerEvent::Triggered, this, &ThisClass::Input_Move);
 	WarforgeInputComponent->BindNativeInputAction(InputConfigDataAsset, WarforgeGameplayTags::InputTag_Look, ETriggerEvent::Triggered, this, &ThisClass::Input_Look);
+
+	WarforgeInputComponent->BindAbilityInputAction(InputConfigDataAsset, this, &ThisClass::Input_AbilityInputPressed, &ThisClass::Input_AbilityInputReleased);
 }
 
 void AWarforgeHeroCharater::BeginPlay()
@@ -107,4 +109,14 @@ void AWarforgeHeroCharater::Input_Look(const FInputActionValue& InputActionValue
 	{
 		AddControllerPitchInput(LookAxisVector.Y);
 	}
+}
+
+void AWarforgeHeroCharater::Input_AbilityInputPressed(FGameplayTag InInputTag)
+{
+	WarforgeAbilitySystemComponent->OnAbilityInputPressed(InInputTag);
+}
+
+void AWarforgeHeroCharater::Input_AbilityInputReleased(FGameplayTag InInputTag)
+{
+	WarforgeAbilitySystemComponent->OnAbilityInputReleased(InInputTag);
 }
