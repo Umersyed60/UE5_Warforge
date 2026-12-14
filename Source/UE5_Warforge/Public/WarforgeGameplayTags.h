@@ -14,4 +14,7 @@ namespace WarforgeGameplayTags
 
 	/** Player Tags **/
 	UE5_WARFORGE_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Weapon_Axe);
+
+	UE5_WARFORGE_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_Equip_Axe);
+	UE5_WARFORGE_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_UnEquip_Axe);
 }
