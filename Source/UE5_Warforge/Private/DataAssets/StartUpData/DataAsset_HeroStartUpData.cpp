@@ -5,11 +5,6 @@
 #include "AbilitySystem/Abilities/WarforgeGameplayAbility.h"
 #include "AbilitySystem/WarforgeAbilitySystemComponent.h"
 
-bool FWarforgeHeroAbilitySet::IsValid() const
-{
-	return InputTag.IsValid() && AbilityToGrant;
-}
-
 void UDataAsset_HeroStartUpData::GiveToAbilitySystemComponent(UWarforgeAbilitySystemComponent* InASCToGive, int32 ApplyLevel)
 {
 	Super::GiveToAbilitySystemComponent(InASCToGive, ApplyLevel);
