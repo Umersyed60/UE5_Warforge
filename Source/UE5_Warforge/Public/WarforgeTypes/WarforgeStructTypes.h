@@ -26,7 +26,7 @@ struct FWarforgeHeroAbilitySet
 USTRUCT(BlueprintType)
 struct FWarforgeHeroWeaponData
 {
-	GENERATED_BODY();
+	GENERATED_BODY()
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TSubclassOf<UWarforgeHeroLinkedAnimLayer> WeaponAnimLayerToLink;

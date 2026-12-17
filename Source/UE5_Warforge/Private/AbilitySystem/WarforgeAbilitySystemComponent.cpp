@@ -2,6 +2,7 @@
 
 
 #include "AbilitySystem/WarforgeAbilitySystemComponent.h"
+#include "AbilitySystem/Abilities/WarforgeGameplayAbility.h"
 
 void UWarforgeAbilitySystemComponent::OnAbilityInputPressed(const FGameplayTag& InInputTag)
 {
@@ -20,4 +21,24 @@ void UWarforgeAbilitySystemComponent::OnAbilityInputPressed(const FGameplayTag& 
 
 void UWarforgeAbilitySystemComponent::OnAbilityInputReleased(const FGameplayTag& InInputTag)
 {
+}
+
+void UWarforgeAbilitySystemComponent::GrantHeroWeaponAbilities(const TArray<FWarforgeHeroAbilitySet>& InDefaultWeaponAbilities, int32 ApplyLevel, TArray<FGameplayAbilitySpecHandle>& OutGrantedAbilitySpecHandles)
+{
+	if (InDefaultWeaponAbilities.IsEmpty())
+	{
+		return;
+	}
+
+	for (FWarforgeHeroAbilitySet AbilitySet : InDefaultWeaponAbilities)
+	{
+		if (!AbilitySet.IsValid()) continue;
+
+		FGameplayAbilitySpec AbilitySpec(AbilitySet.AbilityToGrant);
+		AbilitySpec.SourceObject = GetAvatarActor();
+		AbilitySpec.Level = ApplyLevel;
+		AbilitySpec.DynamicAbilityTags.AddTag(AbilitySet.InputTag);
+
+		OutGrantedAbilitySpecHandles.AddUnique(GiveAbility(AbilitySpec));
+	}
 }
