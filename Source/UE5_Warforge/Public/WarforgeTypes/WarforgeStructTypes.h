@@ -8,6 +8,25 @@
 class UWarforgeHeroLinkedAnimLayer;
 class UWarforgeGameplayAbility;
 class UInputMappingContext;
+class UInputAction;
+
+USTRUCT(BlueprintType)
+struct FWarforgeInputActionConfig
+{
+	GENERATED_BODY()
+
+public:
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (Categories = "InputTag"))
+	FGameplayTag InputTag;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UInputAction* InputAction;
+
+	bool IsValid() const
+	{
+		return InputTag.IsValid() && InputAction;
+	}
+};
 
 USTRUCT(BlueprintType)
 struct FWarforgeHeroAbilitySet
