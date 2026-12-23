@@ -6,7 +6,7 @@
 #include "WarforgeStructTypes.generated.h"
 
 class UWarforgeHeroLinkedAnimLayer;
-class UWarforgeGameplayAbility;
+class UWarforgeHeroGameplayAbility;
 class UInputMappingContext;
 class UInputAction;
 
@@ -37,7 +37,7 @@ struct FWarforgeHeroAbilitySet
 	FGameplayTag InputTag;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	TSubclassOf<UWarforgeGameplayAbility> AbilityToGrant;
+	TSubclassOf<UWarforgeHeroGameplayAbility> AbilityToGrant;
 
 	bool IsValid() const;
 };

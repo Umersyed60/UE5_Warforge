@@ -2,7 +2,7 @@
 
 
 #include "WarforgeTypes/WarforgeStructTypes.h"
-#include "AbilitySystem/Abilities/WarforgeGameplayAbility.h"
+#include "AbilitySystem/Abilities/WarforgeHeroGameplayAbility.h"
 
 bool FWarforgeHeroAbilitySet::IsValid() const
 {
