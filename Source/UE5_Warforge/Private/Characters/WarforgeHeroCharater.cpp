@@ -12,6 +12,7 @@
 #include "WarforgeGameplayTags.h"
 #include "AbilitySystem/WarforgeAbilitySystemComponent.h"
 #include "DataAssets/StartUpData/DataAsset_HeroStartUpData.h"
+#include "Components/Combat/HeroCombatComponent.h"
 
 #include "WarforgeDebugHelper.h"
 
@@ -37,6 +38,8 @@ AWarforgeHeroCharater::AWarforgeHeroCharater()
 	GetCharacterMovement()->RotationRate = FRotator(0.f, 500.f, 0.f);
 	GetCharacterMovement()->MaxWalkSpeed = 400.f;
 	GetCharacterMovement()->BrakingDecelerationWalking = 2000.f;
+
+	HeroCombatComponent = CreateDefaultSubobject<UHeroCombatComponent>(TEXT("HeroCombatComponent"));
 }
 
 void AWarforgeHeroCharater::PossessedBy(AController* NewController)
@@ -66,6 +69,8 @@ void AWarforgeHeroCharater::SetupPlayerInputComponent(UInputComponent* PlayerInp
 	UWarforgeInputComponent* WarforgeInputComponent = CastChecked<UWarforgeInputComponent>(PlayerInputComponent);
 	WarforgeInputComponent->BindNativeInputAction(InputConfigDataAsset, WarforgeGameplayTags::InputTag_Move, ETriggerEvent::Triggered, this, &ThisClass::Input_Move);
 	WarforgeInputComponent->BindNativeInputAction(InputConfigDataAsset, WarforgeGameplayTags::InputTag_Look, ETriggerEvent::Triggered, this, &ThisClass::Input_Look);
+
+	WarforgeInputComponent->BindAbilityInputAction(InputConfigDataAsset, this, &ThisClass::Input_AbilityInputPressed, &ThisClass::Input_AbilityInputReleased);
 }
 
 void AWarforgeHeroCharater::BeginPlay()
@@ -104,4 +109,14 @@ void AWarforgeHeroCharater::Input_Look(const FInputActionValue& InputActionValue
 	{
 		AddControllerPitchInput(LookAxisVector.Y);
 	}
+}
+
+void AWarforgeHeroCharater::Input_AbilityInputPressed(FGameplayTag InInputTag)
+{
+	WarforgeAbilitySystemComponent->OnAbilityInputPressed(InInputTag);
+}
+
+void AWarforgeHeroCharater::Input_AbilityInputReleased(FGameplayTag InInputTag)
+{
+	WarforgeAbilitySystemComponent->OnAbilityInputReleased(InInputTag);
 }
