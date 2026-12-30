@@ -8,7 +8,7 @@
 
 class UWarforgeGameplayAbility;
 class UWarforgeAbilitySystemComponent;
-
+class UGameplayEffect;
 /**
  * 
  */
@@ -26,6 +26,9 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, Category = "StartUpData")
 	TArray<TSubclassOf<UWarforgeGameplayAbility>> ReactiveAbilities;
+
+	UPROPERTY(EditDefaultsOnly, Category = "StartUpData")
+	TArray<TSubclassOf<UGameplayEffect>> StartUpGameplayEffects;
 
 	void GrantAbilities(const TArray<TSubclassOf<UWarforgeGameplayAbility>>& InAbilitiesToGive, UWarforgeAbilitySystemComponent* InASCToGive, int32 ApplyLevel = 1);
 	
