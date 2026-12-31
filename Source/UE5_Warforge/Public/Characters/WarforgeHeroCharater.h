@@ -24,6 +24,10 @@ class UE5_WARFORGE_API AWarforgeHeroCharater : public AWarforgeBaseCharacter
 public:
 	AWarforgeHeroCharater();
 
+	//~ Begin IPawnCombatInterface Interface.
+	virtual UPawnCombatComponent* GetPawnCombatComponent() const override;
+	//~ End IPawnCombatInterface Interface
+
 protected:
 	//~ Begin APawn Interface.
 	virtual void PossessedBy(AController* NewController) override;

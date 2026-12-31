@@ -23,6 +23,11 @@ UAbilitySystemComponent* AWarforgeBaseCharacter::GetAbilitySystemComponent() con
 	return GetWarforgeAbilitySystemComponent();
 }
 
+UPawnCombatComponent* AWarforgeBaseCharacter::GetPawnCombatComponent() const
+{
+	return nullptr;
+}
+
 void AWarforgeBaseCharacter::PossessedBy(AController* NewController)
 {
 	Super::PossessedBy(NewController);

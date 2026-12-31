@@ -4,17 +4,12 @@
 
 #include "CoreMinimal.h"
 #include "Abilities/GameplayAbility.h"
+#include "WarforgeTypes/WarforgeEnumTypes.h"
 #include "WarforgeGameplayAbility.generated.h"
 
 class UPawnCombatComponent;
 class UWarforgeAbilitySystemComponent;
 
-UENUM(BlueprintType)
-enum class EWarforgeAbilityActivationPolicy : uint8
-{
-	OnTriggered,
-	OnGiven
-};
 /**
  * 
  */

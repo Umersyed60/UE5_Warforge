@@ -24,6 +24,11 @@ AWarforgeEnemyCharacter::AWarforgeEnemyCharacter()
 	EnemyCombatComponent = CreateDefaultSubobject<UEnemyCombatComponent>("EnemyCombatComponent");
 }
 
+UPawnCombatComponent* AWarforgeEnemyCharacter::GetPawnCombatComponent() const
+{
+	return EnemyCombatComponent;
+}
+
 void AWarforgeEnemyCharacter::PossessedBy(AController* NewController)
 {
 	Super::PossessedBy(NewController);

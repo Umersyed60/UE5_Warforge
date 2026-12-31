@@ -4,6 +4,7 @@
 #include "WarforgeFunctionLibrary.h"
 #include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystem/WarforgeAbilitySystemComponent.h"
+#include "Interfaces/PawnCombatInterface.h"
 
 UWarforgeAbilitySystemComponent* UWarforgeFunctionLibrary::NativeGetWarforgeASCFromActor(AActor* InActor)
 {
@@ -42,4 +43,23 @@ bool UWarforgeFunctionLibrary::NativeDoesActorHaveTag(AActor* InActor, FGameplay
 void UWarforgeFunctionLibrary::BP_DoesActorHaveTag(AActor* InActor, FGameplayTag TagToCheck, EWarforgeConfirmType& OutConfirmType)
 {
 	OutConfirmType = NativeDoesActorHaveTag(InActor, TagToCheck) ? EWarforgeConfirmType::Yes : EWarforgeConfirmType::No;
+}
+
+UPawnCombatComponent* UWarforgeFunctionLibrary::NativeGetPawnCombatComponentFromActor(AActor* InActor)
+{
+	check(InActor);
+
+	if (IPawnCombatInterface* PawnCombatInterface = Cast<IPawnCombatInterface>(InActor))
+	{
+		return PawnCombatInterface->GetPawnCombatComponent();
+	}
+
+	return nullptr;
+}
+
+UPawnCombatComponent* UWarforgeFunctionLibrary::BP_GetPawnCombatComponentFromActor(AActor* InActor, EWarforgeValidType& OutValidType)
+{
+	UPawnCombatComponent* CombatComponent = NativeGetPawnCombatComponentFromActor(InActor);
+	OutValidType = CombatComponent ? EWarforgeValidType::Valid : EWarforgeValidType::Invalid;
+	return CombatComponent;
 }

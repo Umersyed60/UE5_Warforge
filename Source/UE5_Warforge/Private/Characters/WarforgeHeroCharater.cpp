@@ -42,6 +42,11 @@ AWarforgeHeroCharater::AWarforgeHeroCharater()
 	HeroCombatComponent = CreateDefaultSubobject<UHeroCombatComponent>(TEXT("HeroCombatComponent"));
 }
 
+UPawnCombatComponent* AWarforgeHeroCharater::GetPawnCombatComponent() const
+{
+	return HeroCombatComponent;
+}
+
 void AWarforgeHeroCharater::PossessedBy(AController* NewController)
 {
 	Super::PossessedBy(NewController);

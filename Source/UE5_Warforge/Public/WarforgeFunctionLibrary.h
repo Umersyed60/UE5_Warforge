@@ -4,16 +4,12 @@
 
 #include "CoreMinimal.h"
 #include "Kismet/BlueprintFunctionLibrary.h"
+#include "WarforgeTypes/WarforgeEnumTypes.h"
 #include "WarforgeFunctionLibrary.generated.h"
 
 class UWarforgeAbilitySystemComponent;
+class UPawnCombatComponent;
 
-UENUM()
-enum class EWarforgeConfirmType : uint8 
-{
-	Yes,
-	No
-};
 /**
  * 
  */
@@ -35,4 +31,9 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Warforge|FunctionLibrary", meta = (DisplayName = "Does Actor Have Tag", ExpandEnumAsExecs = "OutConfirmType"))
 	static void BP_DoesActorHaveTag(AActor* InActor, FGameplayTag TagToCheck, EWarforgeConfirmType& OutConfirmType);
+
+	static UPawnCombatComponent* NativeGetPawnCombatComponentFromActor(AActor* InActor);
+
+	UFUNCTION(BlueprintCallable, Category = "Warforge|FunctionLibrary", meta = (DisplayName = "Get Pawn Combat Component From Actor", ExpandEnumAsExecs = "OutValidType"))
+	static UPawnCombatComponent* BP_GetPawnCombatComponentFromActor(AActor* InActor, EWarforgeValidType& OutValidType);
 };
