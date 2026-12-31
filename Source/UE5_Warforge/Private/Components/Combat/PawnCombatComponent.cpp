@@ -4,7 +4,6 @@
 #include "Components/Combat/PawnCombatComponent.h"
 #include "Components/BoxComponent.h"
 #include "Items/Weapons/WarforgeWeaponBase.h"
-#include "WarforgeDebugHelper.h"
 
 void UPawnCombatComponent::RegisterSpawnedWeapon(FGameplayTag InWeaponTagToRegister, AWarforgeWeaponBase* InWeaponToRegister, bool bRegisterAsEquippedWeapon)
 {
@@ -52,12 +51,12 @@ void UPawnCombatComponent::ToggleWeaponCollision(bool bShouldEnable, EToggleDama
 		if (bShouldEnable)
 		{
 			WeaponToToggle->GetWeaponCollisionBox()->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
-			Debug::Print(WeaponToToggle->GetName() + TEXT(" collision enabled"), FColor::Green);
 		}
 		else
 		{
 			WeaponToToggle->GetWeaponCollisionBox()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-			Debug::Print(WeaponToToggle->GetName() + TEXT(" collision disabled"), FColor::Red);
 		}
 	}
+
+	//TODO:Handle body collision boxes
 }
