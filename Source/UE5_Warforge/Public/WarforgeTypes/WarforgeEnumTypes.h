@@ -20,3 +20,11 @@ enum class EWarforgeAbilityActivationPolicy : uint8
 	OnTriggered,
 	OnGiven
 };
+
+UENUM(BlueprintType)
+enum class EToggleDamageType : uint8
+{
+	CurrentEquippedWeapon,
+	LeftHand,
+	RightHand
+};

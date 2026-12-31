@@ -2,7 +2,9 @@
 
 
 #include "Components/Combat/PawnCombatComponent.h"
+#include "Components/BoxComponent.h"
 #include "Items/Weapons/WarforgeWeaponBase.h"
+#include "WarforgeDebugHelper.h"
 
 void UPawnCombatComponent::RegisterSpawnedWeapon(FGameplayTag InWeaponTagToRegister, AWarforgeWeaponBase* InWeaponToRegister, bool bRegisterAsEquippedWeapon)
 {
@@ -37,4 +39,25 @@ AWarforgeWeaponBase* UPawnCombatComponent::GetCharacterCurrentEquippedWeapon() c
 	}
 
 	return GetCharacterCarriedWeaponByTag(CurrentEquippedWeaponTag);
+}
+
+void UPawnCombatComponent::ToggleWeaponCollision(bool bShouldEnable, EToggleDamageType ToggleDamageType)
+{
+	if (ToggleDamageType == EToggleDamageType::CurrentEquippedWeapon)
+	{
+		AWarforgeWeaponBase* WeaponToToggle = GetCharacterCurrentEquippedWeapon();
+
+		check(WeaponToToggle);
+
+		if (bShouldEnable)
+		{
+			WeaponToToggle->GetWeaponCollisionBox()->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+			Debug::Print(WeaponToToggle->GetName() + TEXT(" collision enabled"), FColor::Green);
+		}
+		else
+		{
+			WeaponToToggle->GetWeaponCollisionBox()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			Debug::Print(WeaponToToggle->GetName() + TEXT(" collision disabled"), FColor::Red);
+		}
+	}
 }

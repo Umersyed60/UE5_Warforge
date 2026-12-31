@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "Components/PawnExtensionComponentBase.h"
 #include "GameplayTagContainer.h"
+#include "WarforgeTypes/WarforgeEnumTypes.h"
 #include "PawnCombatComponent.generated.h"
 
 class AWarforgeWeaponBase;
@@ -28,6 +29,9 @@ public:
 
 	UPROPERTY(BlueprintReadWrite, Category = "Wargorge|Combat")
 	FGameplayTag CurrentEquippedWeaponTag;
+
+	UFUNCTION(BlueprintCallable, Category = "Warforge|Combat")
+	void ToggleWeaponCollision(bool bShouldEnable, EToggleDamageType ToggleDamageType = EToggleDamageType::CurrentEquippedWeapon);
 
 private:
 	TMap<FGameplayTag, AWarforgeWeaponBase*> CharacterCarriedWeaponMap;
