@@ -14,4 +14,6 @@ class UE5_WARFORGE_API UGEExecCalc_DamageTaken : public UGameplayEffectExecution
 {
 	GENERATED_BODY()
 	
+public:
+	UGEExecCalc_DamageTaken();
 };
