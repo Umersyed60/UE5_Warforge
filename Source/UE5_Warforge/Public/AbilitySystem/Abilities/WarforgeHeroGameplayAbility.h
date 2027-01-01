@@ -28,6 +28,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Warforge|Ability")
 	UHeroCombatComponent* GetHeroCombatComponentFromActorInfo();
 
+	UFUNCTION(BlueprintPure, Category = "Warforge|Ability")
+	FGameplayEffectSpecHandle MakeHeroDamageEffectSpecHandle(TSubclassOf<UGameplayEffect> EffectClass, float InWeaponBaseDamage, FGameplayTag InCurrentAttackTypeTag, int32 InCurrentComboCount);
+
 private:
 	TWeakObjectPtr<AWarforgeHeroCharater> CachedWarforgeHeroCharater;
 	TWeakObjectPtr<AWarforgeHeroController> CachedWarforgeHeroController;
