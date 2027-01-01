@@ -8,6 +8,8 @@
 
 class UBoxComponent;
 
+DECLARE_DELEGATE_OneParam(FOntargetInteractedDelegate, AActor*)
+
 UCLASS()
 class UE5_WARFORGE_API AWarforgeWeaponBase : public AActor
 {
@@ -16,6 +18,9 @@ class UE5_WARFORGE_API AWarforgeWeaponBase : public AActor
 public:	
 	// Sets default values for this actor's properties
 	AWarforgeWeaponBase();
+
+	FOntargetInteractedDelegate OnWeaponHitTarget;
+	FOntargetInteractedDelegate OnWeaponPulledFromTarget;
 
 protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapons")

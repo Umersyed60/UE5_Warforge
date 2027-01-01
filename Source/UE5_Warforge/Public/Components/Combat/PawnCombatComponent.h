@@ -33,6 +33,11 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Warforge|Combat")
 	void ToggleWeaponCollision(bool bShouldEnable, EToggleDamageType ToggleDamageType = EToggleDamageType::CurrentEquippedWeapon);
 
+	virtual void OnHitTargetActor(AActor* HitActor);
+	virtual void OnWeaponPulledFromTargetActor(AActor* InteractedActor);
+
+	TArray<AActor*> OverlappedActors;
+
 private:
 	TMap<FGameplayTag, AWarforgeWeaponBase*> CharacterCarriedWeaponMap;
 };
