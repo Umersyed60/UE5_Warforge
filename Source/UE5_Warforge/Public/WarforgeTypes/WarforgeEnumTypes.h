@@ -28,3 +28,10 @@ enum class EToggleDamageType : uint8
 	LeftHand,
 	RightHand
 };
+
+UENUM(BlueprintType)
+enum class EWarforgeSuccessType : uint8
+{
+	Successful,
+	Failed
+};
